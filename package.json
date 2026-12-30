@@ -3,7 +3,7 @@
   "displayName": "Purg",
   "publisher": "purg",
   "description": "A lightweight code refurbisher and organizer.",
-  "version": "1.0.3",
+  "version": "2.0.0",
   "repository": "https://github.com/purgglobal/vscode_extension.git",
   "engines": {
     "vscode": "^1.102.0"
@@ -11,25 +11,44 @@
   "categories": [
     "Other"
   ],
-  "activationEvents": ["onCommand:purg.purg"],
+  "activationEvents": [
+    "onCommand:purg.purg",
+    "onCommand:purg.formatFolder",
+    "onCommand:purg.previewFolder"
+  ],
   "main": "./extension.js",
   "contributes": {
-    "commands": [{
-      "command": "purg.purg",
-      "title": "purg"
-    }]
+    "commands": [
+      {
+        "command": "purg.purg",
+        "title": "Purg: Format Current File"
+      },
+      {
+        "command": "purg.formatFolder",
+        "title": "Purg: Format Folder"
+      },
+      {
+        "command": "purg.previewFolder",
+        "title": "Purg: Preview Folder Changes"
+      }
+    ]
   },
   "scripts": {
     "lint": "eslint .",
     "pretest": "npm run lint",
-    "test": "vscode-test"
+    "test": "npm run lint && vscode-test",
+    "package": "vsce package"
   },
   "devDependencies": {
-    "@types/vscode": "^1.102.0",
     "@types/mocha": "^10.0.10",
     "@types/node": "20.x",
-    "eslint": "^9.25.1",
+    "@types/vscode": "^1.102.0",
     "@vscode/test-cli": "^0.0.11",
-    "@vscode/test-electron": "^2.5.2"
+    "@vscode/test-electron": "^2.5.2",
+    "@vscode/vsce": "4.1.1",
+    "eslint": "^9.25.1"
+  },
+  "dependencies": {
+    "purg": "github:purgglobal/purg#2.0.0"
   }
 }

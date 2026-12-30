@@ -4,6 +4,8 @@ All notable changes to the "purg" extension will be documented in this file.
 
 Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how to structure this file.
 
-## [Unreleased]
+## [2.0.0] - 2026-12-30
 
-- Initial release
+- Rebuilt the extension on the public `purg-core` 2.0.0 API.
+- Added folder formatting and folder-change preview commands.
+- Added Workspace Trust checks, clear error handling, undo support, and integration tests.
