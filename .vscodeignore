@@ -10,3 +10,4 @@ vsc-extension-quickstart.md
 **/.vscode-test.*
 src/**
 tsconfig.json
+.github/**
